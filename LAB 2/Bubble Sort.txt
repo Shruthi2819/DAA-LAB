@@ -1,0 +1,48 @@
+#include <stdio.h>
+
+void BubbleSort(int arr[], int n){
+
+	int temp, i, j;
+
+	for (i = 0; i < n-1; i++){
+
+		for (j = 0; j < n-i-1; j++){
+
+			if (arr[j] > arr[j+1]){
+
+				temp = arr[j];
+				arr[j] = arr[j+1];
+				arr[j+1] = temp;
+			}
+		}
+	}
+}
+
+int main(){
+
+	int n;
+	printf("Enter the size of the array : ");
+	scanf("%d", &n);
+
+	int arr[n];
+
+	printf("Enter array elements : ");
+
+	for (int i = 0; i < n; i++){
+
+		scanf("%d", &arr[i]);
+
+	}
+        
+        //217,349,162,187,269,312,436,151,045,244,116,342,143,007,528
+
+
+	BubbleSort(arr, n);
+
+	for (int i = 0; i < n; i++){
+
+		printf("%d ", arr[i]);
+	}
+
+	return 0;
+}
