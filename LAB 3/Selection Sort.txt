@@ -1,0 +1,59 @@
+#include <stdio.h>
+
+void Selection_sort(int a[], int n){
+
+    int i, j, min, temp;
+
+    for (i = 0; i < n - 1; i++){
+
+        min = i;
+
+        for (j = i + 1; j < n; j++){
+
+            if (a[j] < a[min]){
+
+                min = j;
+
+            }
+        }
+
+        if (min != i){
+
+            temp = a[i];
+            a[i] = a[min];
+            a[min] = temp;
+
+        }
+    }
+}
+
+int main(){
+
+    int n, i;
+    printf("Enter number of elements : ");
+    scanf("%d", &n);
+
+    int arr[n];
+
+    printf("Enter array elements : ");
+
+    for (i = 0; i < n; i++){
+
+        scanf("%d", &arr[i]);
+
+    }
+    
+   //217 349 162 187 269 312 436 151 045 244 116 342 143 007 528
+
+    Selection_sort(arr, n);
+
+    printf("Sorted array : ");
+    for (i = 0; i < n; i++){
+
+        printf("%d ", arr[i]);
+
+    }
+
+    printf("\n");
+    return 0;
+}
